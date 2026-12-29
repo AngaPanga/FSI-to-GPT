@@ -1,0 +1,60 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FSI to GPT — настройки</title><link rel="stylesheet" href="ui.css"></head><body>
+<main class="page">
+  <header class="brand"><img src="icons/icon48.png" alt=""><div><h1>FSI to GPT</h1><p class="muted">Fast Send Image to GPT</p></div></header>
+  <div class="layout">
+    <section class="panel stack" aria-label="Источник изображения">
+      <div class="field"><label for="source">Источник изображения</label><select id="source" disabled><option value="camera">Камера</option><option value="site">Сайт</option></select></div>
+      <div id="cameraPanel" class="stack">
+      <div class="row spread"><h2 id="cameraTitle">Камера</h2><div id="state" class="status" data-on="false" role="status"><span class="dot" aria-hidden="true"></span><span id="stateText">Проверка…</span></div></div>
+      <div class="screen"><img id="preview" alt="Предварительный просмотр камеры" hidden><div id="empty" class="empty">Включи камеру для предпросмотра</div></div>
+      <div id="resolution" class="muted"></div>
+      <div class="field"><label for="devices">Устройство</label><select id="devices"><option value="">Камера по умолчанию</option></select></div>
+      <button id="toggle" type="button" class="toggle" role="switch" aria-checked="false" disabled><span id="toggleText">Включить камеру</span><span class="switch" aria-hidden="true"></span></button>
+      <p id="cameraError" class="error" role="alert"></p>
+      <div class="row"><button id="copy" disabled>Скопировать кадр</button><button id="download" disabled>Скачать кадр</button></div>
+      <p id="cameraMessage" class="message" role="status"></p>
+      <p class="muted">При первом запуске разреши доступ к камере. После включения можешь закрыть эту вкладку: камера останется включённой. Отключай её через значок расширения.</p>
+      </div>
+      <div id="sitePanel" class="stack" hidden>
+        <h2>Снимок сайта</h2>
+        <div class="field"><label for="siteUrl">Ссылка на сайт</label><input id="siteUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.com"></div>
+        <div class="row"><button id="saveSite" class="primary">Сохранить ссылку</button><button id="openSite" disabled>Открыть сайт</button></div>
+        <p id="siteMessage" class="message" role="status"></p>
+        <p class="muted">Открой сайт, при необходимости перейди на другую страницу или прокрути её и вернись в ChatGPT. По F8 расширение снимет текущую видимую область уже выбранной вкладки и вернётся в чат.</p>
+        <p class="muted">Чтобы выбрать уже открытую вкладку, открой на ней мини-окно FSI to GPT и нажми «Использовать текущую вкладку».</p>
+        <p class="muted">При первом сохранении браузер запросит разрешение на чтение сайтов. Снимки передаются в чат только по твоей команде. При смене источника на сайт камера выключается.</p>
+      </div>
+    </section>
+    <section class="panel stack" aria-labelledby="speechTitle">
+      <h2 id="speechTitle">Озвучивание</h2>
+      <div class="field"><label for="provider">Синтез речи</label><select id="provider"><option value="chatgpt">Встроенный голос ChatGPT</option><option value="browser">Голоса браузера / Edge</option><option value="yandex">Yandex SpeechKit</option><option value="azure">Microsoft Speech — Neural</option></select></div>
+      <label class="check"><input id="autoRead" type="checkbox" checked>Автоматически читать ответ на снимок</label>
+      <label class="check"><input id="fallback" type="checkbox">При ошибке читать голосом ChatGPT</label>
+      <div class="stack" id="browserFields" hidden>
+        <div class="field"><label for="browserVoice">Доступные русские голоса</label><select id="browserVoice"><option value="">Не найдено</option></select></div>
+        <p class="muted">Голоса, доступные расширению через речевой движок браузера. Сетевые голоса помечены Online. Для них текст отправляется провайдеру.</p>
+      </div>
+      <div class="field" id="speedField" hidden><label for="speed">Скорость речи</label><select id="speed"><option value="0.8">0,8×</option><option value="1">Обычная</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option><option value="1.6">1,6×</option></select></div>
+      <div class="stack" id="yandexFields" hidden>
+        <div class="field"><label for="voice">Русский голос</label><select id="voice"><option value="filipp">Филипп — мужской</option><option value="ermil">Ермил — мужской</option><option value="zahar">Захар — мужской</option><option value="jane">Джейн — женский</option><option value="omazh">Омаж — женский</option></select></div>
+        <div class="field"><label for="apiKey">API-ключ сервисного аккаунта</label><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Вставь ключ SpeechKit"></div>
+        <p class="muted">Ключ сохраняется локально. Текст ответа отправляется в Yandex Cloud для синтеза, но кадры камеры туда не передаются. Услуга может быть платной.</p>
+        <details class="details"><summary>Как получить ключ</summary><p>В <a href="https://console.yandex.cloud/" target="_blank" rel="noopener noreferrer">Yandex Cloud</a> создай сервисный аккаунт с ролью для синтеза речи и API-ключом с соответствующей областью доступа. Настрой биллинг. <a href="https://yandex.cloud/ru/docs/speechkit/" target="_blank" rel="noopener noreferrer">Документация SpeechKit</a>.</p></details>
+      </div>
+      <div class="stack" id="azureFields" hidden>
+        <div class="field"><label for="azureVoice">Нейросетевой голос</label><select id="azureVoice"><option value="ru-RU-DmitryNeural">Дмитрий — мужской</option><option value="ru-RU-SvetlanaNeural">Светлана — женский</option></select></div>
+        <div class="field"><label for="azureRegion">Регион Speech</label><input id="azureRegion" placeholder="Например, westeurope" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="azureKey">Ключ Microsoft Speech</label><input id="azureKey" type="password" autocomplete="off" spellcheck="false" placeholder="Ключ ресурса Speech"></div>
+        <p class="muted">Официальный облачный API Microsoft. Нужен ключ и регион ресурса Speech из <a href="https://portal.azure.com/" target="_blank" rel="noopener noreferrer">Azure</a>. Текст передаётся Microsoft; синтез может быть платным.</p>
+      </div>
+      <div class="row"><button id="save" class="primary">Сохранить</button><button id="test" hidden>Проверить голос</button><button id="stopVoice" hidden>Остановить</button></div>
+      <p id="speechMessage" role="status" class="message"></p>
+      <div class="details"><p class="muted">Последнее событие озвучивания</p><p id="lastSpeech" role="status">Пока нет событий.</p></div>
+    </section>
+  </div>
+  <section class="panel shortcuts" aria-label="Горячие клавиши в ChatGPT">
+    <div class="shortcut"><span class="key">F8</span> Сделать и отправить снимок</div>
+    <div class="shortcut"><span class="key">F7</span> Прочитать последний ответ</div>
+    <div class="shortcut"><span class="key">F9</span> Остановить озвучивание</div>
+  </section>
+</main><script src="ui.js"></script></body></html>

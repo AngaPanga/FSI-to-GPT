@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "name": "FSI to GPT",
+  "short_name": "FSI to GPT",
+  "version": "1.1.0",
+  "description": "__MSG_extensionDescription__",
+  "permissions": [
+    "offscreen",
+    "storage",
+    "clipboardWrite",
+    "tts"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://tts.api.cloud.yandex.net/*",
+    "https://*.tts.speech.microsoft.com/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "FSI to GPT — Fast Send Image to GPT",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "camera.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "capture": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+8"
+      },
+      "description": "__MSG_captureCommand__"
+    },
+    "read": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+7"
+      },
+      "description": "__MSG_readCommand__"
+    }
+  },
+  "default_locale": "en"
+}

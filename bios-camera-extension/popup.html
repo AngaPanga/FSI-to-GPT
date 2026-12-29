@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FSI to GPT</title><link rel="stylesheet" href="ui.css"></head><body class="popup">
+<main class="stack">
+  <header class="brand"><img src="icons/icon48.png" alt=""><div><h1>FSI to GPT</h1><p class="muted">Fast Send Image to GPT</p></div></header>
+  <div class="field"><label for="source">Источник изображения</label><select id="source" disabled><option value="camera">Камера</option><option value="site">Сайт</option></select></div>
+  <section id="cameraPanel" class="panel stack" aria-label="USB-камера">
+    <div id="state" class="status" data-on="false" role="status"><span class="dot" aria-hidden="true"></span><span id="stateText">Проверка камеры…</span></div>
+    <div class="screen"><img id="preview" alt="Изображение с камеры" hidden><div id="empty" class="empty">Камера выключена</div></div>
+    <button id="toggle" type="button" class="toggle" role="switch" aria-checked="false" disabled><span id="toggleText">Включить камеру</span><span class="switch" aria-hidden="true"></span></button>
+    <p id="cameraError" class="error" role="alert"></p>
+    <div id="resolution" class="muted"></div>
+  </section>
+  <section id="sitePanel" class="panel stack" aria-label="Настройки сайта" hidden>
+    <div class="field"><label for="siteUrl">Ссылка на сайт</label><input id="siteUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.com"></div>
+    <button id="saveSite" class="primary">Сохранить ссылку</button>
+    <button id="openSite" disabled>Открыть сайт</button>
+    <button id="useCurrent">Использовать текущую вкладку</button>
+    <p id="siteMessage" class="message" role="status"></p>
+    <p class="muted">F8 в чате — снимок видимой области сайта.</p>
+  </section>
+  <button id="open" class="open">Открыть полную панель <span aria-hidden="true">↗</span></button>
+  <p id="lastSpeech" class="muted" role="status">Озвучивание: ожидание.</p>
+  <div class="footer muted"><span>F8 — снимок</span><span>F7 — голос</span><span>F9 — стоп</span></div>
+</main><script src="ui.js"></script></body></html>

@@ -1,0 +1,12 @@
+# Do not commit browser profiles, captures, or credentials.
+*.webp
+site-frame*.png
+bios-frame*.jpg
+fixture-capture*.png
+*profile*/
+test-extension-permitted/
+.env
+.env.*
+*.pem
+*.key
+node_modules/

@@ -1,0 +1,11 @@
+{
+  "extensionDescription": {
+    "message": "Quickly send camera images or website screenshots to ChatGPT, with optional automatic read-aloud."
+  },
+  "captureCommand": {
+    "message": "Capture and send image"
+  },
+  "readCommand": {
+    "message": "Read latest answer"
+  }
+}
